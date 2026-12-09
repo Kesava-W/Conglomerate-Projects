@@ -53,6 +53,17 @@
       "comic": "https://kesava-w.github.io/The_Protest/comic.html"
     },
     {
+      "slug": "nowhere-you-can-be-found",
+      "title": "Nowhere You Can Be Found",
+      "tagline": "An actress with a past, a comedian with a secret, and someone watching from the dark.",
+      "genres": ["Romantic Thriller", "Vigilante"],
+      "chapters": 32,
+      "status": "Complete",
+      "shelf": "thrillers",
+      "accent": "#8fb4d8",
+      "url": "https://kesava-w.github.io/Nowhere_You_Can_Be_Found/"
+    },
+    {
       "slug": "kleem",
       "title": "Kleem",
       "tagline": "The boy who spent his childhood saying one word, and the man he became.",
@@ -99,6 +110,17 @@
       "accent": "#f39ac0",
       "url": "https://kesava-w.github.io/The_Slide_Changer/",
       "comic": "https://kesava-w.github.io/The_Slide_Changer/comic.html"
+    },
+    {
+      "slug": "the-memers",
+      "title": "The Memers",
+      "tagline": "He posts the jokes. She is funnier. Then someone posts the photograph.",
+      "genres": ["Dark Comedy", "Romance"],
+      "chapters": 16,
+      "status": "Complete",
+      "shelf": "heart",
+      "accent": "#f0a070",
+      "url": "https://kesava-w.github.io/The_Memers/"
     }
   ]
 }
