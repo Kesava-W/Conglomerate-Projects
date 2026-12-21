@@ -1,7 +1,13 @@
 {
   "shelves": [
-    { "id": "thrillers", "title": "Thrillers" },
-    { "id": "heart", "title": "Romance & the Uncanny" }
+    {
+      "id": "thrillers",
+      "title": "Thrillers"
+    },
+    {
+      "id": "heart",
+      "title": "Romance & the Uncanny"
+    }
   ],
   "stories": [
     {
@@ -13,8 +19,10 @@
       "status": "Complete",
       "shelf": "thrillers",
       "accent": "#ea8f4d",
-      "url": "https://kesava-w.github.io/The_Embezzler/",
-      "comic": "https://kesava-w.github.io/The_Embezzler/comic.html"
+      "url": "stories/the-embezzler/",
+      "comic": "stories/the-embezzler/comic.html",
+      "repo": "Kesava-W/The_Embezzler",
+      "statsId": "The_Embezzler"
     },
     {
       "slug": "why-she-chose-him",
@@ -25,8 +33,10 @@
       "status": "Complete",
       "shelf": "thrillers",
       "accent": "#dc5468",
-      "url": "https://kesava-w.github.io/Why_She_Chose_Him/",
-      "comic": "https://kesava-w.github.io/Why_She_Chose_Him/comic.html"
+      "url": "stories/why-she-chose-him/",
+      "comic": "stories/why-she-chose-him/comic.html",
+      "repo": "Kesava-W/Why_She_Chose_Him",
+      "statsId": "Why_She_Chose_Him"
     },
     {
       "slug": "a-silence-kept",
@@ -37,8 +47,10 @@
       "status": "Complete",
       "shelf": "thrillers",
       "accent": "#d8cfa8",
-      "url": "https://kesava-w.github.io/A_Silence_Kept/",
-      "comic": "https://kesava-w.github.io/A_Silence_Kept/comic.html"
+      "url": "stories/a-silence-kept/",
+      "comic": "stories/a-silence-kept/comic.html",
+      "repo": "Kesava-W/A_Silence_Kept",
+      "statsId": "A_Silence_Kept"
     },
     {
       "slug": "the-protest",
@@ -49,8 +61,10 @@
       "status": "Complete",
       "shelf": "thrillers",
       "accent": "#c5cad3",
-      "url": "https://kesava-w.github.io/The_Protest/",
-      "comic": "https://kesava-w.github.io/The_Protest/comic.html"
+      "url": "stories/the-protest/",
+      "comic": "stories/the-protest/comic.html",
+      "repo": "Kesava-W/The_Protest",
+      "statsId": "The_Protest"
     },
     {
       "slug": "nowhere-you-can-be-found",
@@ -75,8 +89,10 @@
       "status": "Complete",
       "shelf": "heart",
       "accent": "#f2b640",
-      "url": "https://kesava-w.github.io/Kleem/",
-      "comic": "https://kesava-w.github.io/Kleem/comic.html"
+      "url": "stories/kleem/",
+      "comic": "stories/kleem/comic.html",
+      "repo": "Kesava-W/Kleem",
+      "statsId": "Kleem"
     },
     {
       "slug": "the-rakshasa",
@@ -87,8 +103,10 @@
       "status": "Complete",
       "shelf": "heart",
       "accent": "#ea5a4a",
-      "url": "https://kesava-w.github.io/The_Rakshasa/",
-      "comic": "https://kesava-w.github.io/The_Rakshasa/comic.html"
+      "url": "stories/the-rakshasa/",
+      "comic": "stories/the-rakshasa/comic.html",
+      "repo": "Kesava-W/The_Rakshasa",
+      "statsId": "The_Rakshasa"
     },
     {
       "slug": "the-cunning-psychic",
@@ -99,8 +117,10 @@
       "status": "Complete",
       "shelf": "heart",
       "accent": "#5fa8e8",
-      "url": "https://kesava-w.github.io/The_Cunning_Psychic/",
-      "comic": "https://kesava-w.github.io/The_Cunning_Psychic/comic.html"
+      "url": "stories/the-cunning-psychic/",
+      "comic": "stories/the-cunning-psychic/comic.html",
+      "repo": "Kesava-W/The_Cunning_Psychic",
+      "statsId": "The_Cunning_Psychic"
     },
     {
       "slug": "the-slide-changer",
@@ -111,8 +131,10 @@
       "status": "Complete",
       "shelf": "heart",
       "accent": "#f39ac0",
-      "url": "https://kesava-w.github.io/The_Slide_Changer/",
-      "comic": "https://kesava-w.github.io/The_Slide_Changer/comic.html"
+      "url": "stories/the-slide-changer/",
+      "comic": "stories/the-slide-changer/comic.html",
+      "repo": "Kesava-W/The_Slide_Changer",
+      "statsId": "The_Slide_Changer"
     },
     {
       "slug": "the-memers",
@@ -123,7 +145,9 @@
       "status": "Complete",
       "shelf": "heart",
       "accent": "#f0a070",
-      "url": "https://kesava-w.github.io/The_Memers/"
+      "url": "stories/the-memers/",
+      "repo": "Kesava-W/The_Memers",
+      "statsId": "The_Memers"
     }
   ]
 }
