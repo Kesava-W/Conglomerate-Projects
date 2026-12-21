@@ -294,7 +294,7 @@
 
     // A story's counts are kept under its site name, which is the first part of its address.
     const siteName = (s) => {
-        try { return new URL(s.url).pathname.split("/")[1] || ""; } catch (e) { return ""; }
+        if (s.statsId) { return s.statsId; } try { return new URL(s.url).pathname.split("/")[1] || ""; } catch (e) { return ""; }
     };
 
     // The first load always fetches. Later refreshes only happen while the tab is in front.

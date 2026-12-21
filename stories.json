@@ -62,7 +62,9 @@
       "shelf": "thrillers",
       "accent": "#8fb4d8",
       "releaseDate": "2027-03-01",
-      "url": "https://kesava-w.github.io/Nowhere_You_Can_Be_Found/"
+      "repo": "Kesava-W/Nowhere_You_Can_Be_Found",
+      "statsId": "Nowhere_You_Can_Be_Found",
+      "url": "stories/nowhere-you-can-be-found/"
     },
     {
       "slug": "kleem",
