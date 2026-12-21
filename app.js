@@ -329,6 +329,9 @@
             return r.json();
         })
         .then((data) => {
+            // A story with a `releaseDate` (YYYY-MM-DD) stays off the page until that day.
+            const today = new Date().toISOString().slice(0, 10);
+            data.stories = data.stories.filter((s) => !s.releaseDate || s.releaseDate <= today);
             bySlug = new Map(data.stories.map((s) => [s.slug, s]));
 
             const count = data.stories.length;
