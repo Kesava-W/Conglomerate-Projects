@@ -24,6 +24,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Find the latest commit of each story
+        env:
+          STORY_REPOS_TOKEN: ${{ secrets.STORY_REPOS_TOKEN }}
+        run: python3 scripts/build_site.py --shas
+      - name: Reuse stories that have not changed
+        uses: actions/cache@v4
+        with:
+          path: .story-cache
+          key: stories-${{ hashFiles('shas.txt') }}
+          restore-keys: stories-
       - name: Build the site
         env:
           STORY_REPOS_TOKEN: ${{ secrets.STORY_REPOS_TOKEN }}
