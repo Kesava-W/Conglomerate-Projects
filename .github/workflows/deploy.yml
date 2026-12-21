@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the story token must not be overridden by the workflow's own
       - name: Find the latest commit of each story
         env:
           STORY_REPOS_TOKEN: ${{ secrets.STORY_REPOS_TOKEN }}

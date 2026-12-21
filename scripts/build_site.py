@@ -44,8 +44,11 @@ def git(*args, **kw):
 
 
 def head_sha(repo):
-    out = git("ls-remote", f"https://github.com/{repo}.git", "HEAD", capture_output=True, text=True).stdout
-    return out.split()[0]
+    r = subprocess.run(["git", "-c", f"http.extraheader={header}", "ls-remote", f"https://github.com/{repo}.git", "HEAD"],
+                       capture_output=True, text=True)
+    if r.returncode or not r.stdout.split():
+        sys.exit(f"could not read {repo}: {r.stderr.strip()}")
+    return r.stdout.split()[0]
 
 
 def released():
