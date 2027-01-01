@@ -7,6 +7,10 @@
     {
       "id": "heart",
       "title": "Romance & the Uncanny"
+    },
+    {
+      "id": "audio",
+      "title": "Audio Series"
     }
   ],
   "stories": [
@@ -148,6 +152,17 @@
       "url": "stories/the-memers/",
       "repo": "Kesava-W/The_Memers",
       "statsId": "The_Memers"
+    },
+    {
+      "slug": "the-ups-and-downs-psychic",
+      "title": "The Ups and Downs Psychic",
+      "tagline": "He knew the answers before the questions were finished. Then came Question Six.",
+      "genres": ["Fantasy"],
+      "status": "Ongoing",
+      "shelf": "audio",
+      "accent": "#b9a2f2",
+      "platform": "Pocket FM",
+      "url": "https://pocketfm.com/show/the-ups-and-downs-psychic/6c005e7a8d9b6c24cad37ab9f243d730bab68684"
     }
   ]
 }

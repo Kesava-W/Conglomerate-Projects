@@ -8,6 +8,8 @@ Live at https://kesava-w.github.io/Conglomerate-Projects/
 
 Everything comes from `stories.json`. Each story needs a `slug`, `title`, `tagline`, `genres`, `chapters`, `status`, `shelf`, `accent` and the `url` of its own site. Add a `comic` link to show a Comic button.
 
+For a story that is published on another platform, add `platform` (for example `"Pocket FM"`) and set `url` to its page there. The tile then shows a Listen button and opens that page in a new tab. Leave out `chapters`, `comic`, `repo` and `statsId`.
+
 Put the cover in `covers/` as `<slug>-240.webp`, `<slug>-400.webp` and `<slug>-640.webp`. The page picks the size that suits the screen.
 
 ## Files

@@ -30,26 +30,36 @@
         return mode === "comic" && s.comic ? s.comic : s.url;
     }
 
+    // A story with a `platform` (Pocket FM) lives on another site that does not allow being
+    // shown inside this page, so its tile opens there in a new tab.
+    const NEW_TAB = ` target="_blank" rel="noopener"`;
+
     // ---------- build the page ----------
 
     function tileHtml(s, sizes) {
-        const meta = `${s.chapters} chapters<span class="reads"></span>` + (s.status === "Ongoing" ? `<span class="badge">Ongoing</span>` : "");
+        const size = s.platform ? "Audio series" : `${s.chapters} chapters<span class="reads"></span>`;
+        const meta = size + (s.status === "Ongoing" ? `<span class="badge">Ongoing</span>` : "");
         const comic = s.comic ? `<a class="btn" href="#/${s.slug}/comic">Comic</a>` : "";
+        const href = s.platform ? esc(s.url) : `#/${s.slug}`;
+        const tab = s.platform ? NEW_TAB : "";
+        const actions = s.platform
+            ? `<a class="btn primary" href="${href}"${tab}>Listen on ${esc(s.platform)}</a>`
+            : `<a class="btn primary" href="${href}">Read</a>
+                    <a class="btn" href="${esc(s.url)}"${NEW_TAB}>Open in New Tab</a>
+                    ${comic}`;
         return `
         <article class="tile" data-slug="${s.slug}" style="--accent:${s.accent}">
-            <a class="cover" href="#/${s.slug}" aria-label="${esc(s.title)}">
+            <a class="cover" href="${href}"${tab} aria-label="${esc(s.title)}">
                 <img src="covers/${s.slug}-400.webp" srcset="${srcset(s.slug)}" sizes="${sizes}"
                      width="400" height="667" alt="${esc(s.title)} cover" loading="lazy" decoding="async">
             </a>
             <div class="body">
-                <h3 class="title"><a href="#/${s.slug}">${esc(s.title)}</a></h3>
+                <h3 class="title"><a href="${href}"${tab}>${esc(s.title)}</a></h3>
                 <p class="meta">${meta}</p>
                 <p class="tagline">${esc(s.tagline)}</p>
                 <p class="genres">${esc(s.genres.join(" · "))}</p>
                 <div class="actions">
-                    <a class="btn primary" href="#/${s.slug}">Read</a>
-                    <a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Open in New Tab</a>
-                    ${comic}
+                    ${actions}
                 </div>
             </div>
         </article>`;
@@ -218,7 +228,7 @@
     function parseHash() {
         const m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/(comic))?\/?$/);
         const s = m && bySlug.get(m[1]);
-        if (!s) { return { slug: null, mode: "read" }; }
+        if (!s || s.platform) { return { slug: null, mode: "read" }; }
         return { slug: s.slug, mode: m[2] === "comic" && s.comic ? "comic" : "read" };
     }
 
@@ -256,7 +266,12 @@
     document.addEventListener("click", (e) => {
         const tile = e.target.closest(".tile");
         if (!tile || e.target.closest("a, button")) { return; }
-        location.hash = `#/${tile.dataset.slug}`;
+        const s = bySlug.get(tile.dataset.slug);
+        if (s.platform) {
+            window.open(s.url, "_blank", "noopener");
+        } else {
+            location.hash = `#/${s.slug}`;
+        }
     });
 
     $("#backBtn").addEventListener("click", goHome);
