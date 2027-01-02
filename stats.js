@@ -104,7 +104,14 @@
         format: fmt,
         count: count,
         summary: function () { return get("/counts"); },
-        story: function (name) { return get("/counts?story=" + encodeURIComponent(name)); }
+        story: function (name) { return get("/counts?story=" + encodeURIComponent(name)); },
+        // A story kept on another site (Pocket FM) cannot load this script, so the hub counts
+        // the click that leads there as a visit to that story, at most once a day.
+        outbound: function (name) {
+            var key = flag("view:" + name + ":home:");
+            if (store.get(key)) { return; }
+            post({ event: "view", story: name, kind: "home", item: "" }).then(function (r) { if (r) { store.set(key, "1"); } });
+        }
     };
 
     if (!page) { return; }

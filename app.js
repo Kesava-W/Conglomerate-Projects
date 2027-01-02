@@ -263,6 +263,19 @@
 
     // ---------- events ----------
 
+    // Counts every way out to another platform: the cover, title and Listen links (also when
+    // middle-clicked into a new tab) and a click anywhere else on the tile.
+    function countOutbound(e) {
+        if (e.type === "auxclick" && (e.button !== 1 || !e.target.closest("a"))) { return; }
+        const tile = e.target.closest(".tile");
+        const s = tile && bySlug.get(tile.dataset.slug);
+        if (s && s.platform && window.StoryStats && window.StoryStats.outbound) {
+            window.StoryStats.outbound(s.slug);
+        }
+    }
+    document.addEventListener("click", countOutbound);
+    document.addEventListener("auxclick", countOutbound);
+
     document.addEventListener("click", (e) => {
         const tile = e.target.closest(".tile");
         if (!tile || e.target.closest("a, button")) { return; }
